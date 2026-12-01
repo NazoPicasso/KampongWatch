@@ -1,2 +1,36 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# ── OS / editor ──────────────────────────────
+.DS_Store
+.idea/
+.vscode/
+.claude/
+
+# ── Secrets ──────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── Python ───────────────────────────────────
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+agents-venv/
+backend/.venv-phantom/
+
+# ── Node / Vite ──────────────────────────────
+node_modules/
+dist/
+.vite/
+.npm-cache/
+
+# ── Backend: models, data & generated caches ─
+backend/agents/.hf_cache/
+backend/agents/models/
+backend/agents/all-MiniLM-L6-v2/
+backend/agents/phantom_data/          # large deepfake dataset
+backend/agents/phantom_checkpoints/
+backend/agents/phantom_results/
+backend/agents/briefing_cache.json    # per-day Daily Briefing cache
+backend/agents/topics_cache.json      # generated Learn topics cache
+backend/agents/sample_data/*          # scratch dir for local test images
+!backend/agents/sample_data/.gitkeep
