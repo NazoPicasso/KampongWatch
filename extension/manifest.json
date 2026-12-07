@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "KampongWatch",
+  "version": "0.1.1",
+  "description": "Watch · Warn · Protect — check links, screenshots & messages for scams from your browser.",
+  "icons": {
+    "16": "icon-16.png",
+    "48": "icon-48.png",
+    "128": "icon-128.png"
+  },
+  "action": {
+    "default_popup": "src/popup/index.html",
+    "default_title": "KampongWatch — open the Watchtower",
+    "default_icon": {
+      "16": "icon-16.png",
+      "48": "icon-48.png",
+      "128": "icon-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["src/content/remove-legacy-toast.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": ["src/content/whatsapp.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": ["activeTab", "contextMenus", "scripting", "storage", "tabs", "notifications", "downloads"],
+  "host_permissions": ["http://localhost:8000/*", "http://*/*", "https://*/*"]
+}

@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KampongWatch — Redesign Mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --font-display: 'Press Start 2P', ui-monospace, monospace;
+    --font-body: 'Inter', system-ui, sans-serif;
+    --wood-light: #b07a4e;
+    --wood-mid: #8a5a36;
+    --wood-dark: #5e3a22;
+    --wood-darkest: #3a2414;
+    --roof: #6b4226;
+    --roof-dark: #4a2c18;
+    --paper: #efe2c2;
+    --paper-edge: #cbb488;
+    --sign: #c79a5e;
+    --ink: #2e1c10;
+    --water-1: #5fa8d6;
+    --water-2: #4a90c4;
+    --water-3: #3d7fb3;
+    --grass-1: #7fb352;
+    --grass-2: #6aa043;
+    --grass-3: #558433;
+    --mtn-1: #9aa3ad;
+    --mtn-2: #828c98;
+    --mtn-3: #6c7682;
+    --pine: #2f6b3f;
+    --pine-dark: #245232;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; background: #0e1320; overflow: hidden; }
+  body {
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-body);
+  }
+
+  .stage {
+    position: relative;
+    width: min(100vw, 177.6vh);
+    aspect-ratio: 1024 / 576;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,.6);
+  }
+  .scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .scene, .scene * { shape-rendering: crispEdges; }
+  .scene image { image-rendering: pixelated; }
+
+  /* ── animations ───────────────────────────────────────────── */
+  @keyframes drift { from { transform: translateX(-80px); } to { transform: translateX(1120px); } }
+  @keyframes bob   { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(4px) rotate(1deg); } }
+  @keyframes flag  { 0%,100% { transform: scaleX(1); } 50% { transform: scaleX(.82); } }
+  @keyframes sunpulse { 0%,100% { opacity: .55; } 50% { opacity: .8; } }
+  @keyframes shimmer { 0%,100% { opacity: .5; } 50% { opacity: .9; } }
+  @keyframes fly { from { transform: translate(0,0); } to { transform: translate(60px,-14px); } }
+
+  .cloud { animation: drift linear infinite; }
+  .boat  { animation: bob 4s ease-in-out infinite; transform-origin: center; }
+  .flag  { animation: flag 2.2s ease-in-out infinite; transform-origin: left center; }
+  .sunglow { animation: sunpulse 5s ease-in-out infinite; transform-origin: center; }
+  .wave-shine { animation: shimmer 4s ease-in-out infinite; }
+  .bird { animation: fly 6s ease-in-out infinite alternate; }
+
+  /* ── HTML UI overlay ──────────────────────────────────────── */
+  .ui { position: absolute; inset: 0; pointer-events: none; }
+  .ui > * { pointer-events: auto; }
+
+  /* top banner */
+  .banner {
+    position: absolute; top: 2.2%; left: 50%; transform: translateX(-50%);
+    background: linear-gradient(#caa468, #b88f54);
+    border: 4px solid var(--wood-darkest);
+    border-radius: 4px;
+    padding: 10px 30px 12px;
+    text-align: center;
+    box-shadow: inset 0 0 0 2px #d8bd8e, 4px 5px 0 rgba(0,0,0,.35);
+  }
+  .banner::before, .banner::after {
+    content: ""; position: absolute; top: -16px; width: 5px; height: 16px;
+    background: var(--wood-darkest);
+  }
+  .banner::before { left: 24px; } .banner::after { right: 24px; }
+  .banner h1 {
+    font-family: var(--font-display); font-size: clamp(14px, 2.4vw, 26px);
+    color: #4a2c18; letter-spacing: 1px;
+    text-shadow: 2px 2px 0 #e7d2a6;
+  }
+  .banner small {
+    display: block; margin-top: 8px; font-family: var(--font-display);
+    font-size: clamp(5px, .85vw, 9px); color: #6b4226; letter-spacing: 1px;
+  }
+
+  /* top-right clock / weather widget */
+  .widget {
+    position: absolute; top: 3%; right: 2%;
+    background: linear-gradient(#3a4a63, #2b384e);
+    border: 3px solid #1a2434;
+    border-radius: 8px;
+    padding: 8px 12px;
+    display: grid; gap: 6px;
+    box-shadow: inset 0 0 0 2px #4d6182, 3px 4px 0 rgba(0,0,0,.4);
+  }
+  .widget .row { display: flex; align-items: center; gap: 8px; color: #eaf1fb; }
+  .widget .ico {
+    width: 22px; height: 22px; display: grid; place-items: center; flex: none;
+  }
+  .widget .txt { font-family: var(--font-display); font-size: clamp(7px,1vw,11px); letter-spacing: .5px; }
+
+  /* village guide button */
+  .guide {
+    position: absolute; bottom: 4%; left: 1.6%;
+    display: flex; align-items: center; gap: 9px;
+    background: var(--paper);
+    border: 3px solid var(--wood-darkest);
+    padding: 9px 13px;
+    font-family: var(--font-display); font-size: clamp(7px,1vw,11px);
+    color: var(--wood-darkest); letter-spacing: .5px; cursor: pointer;
+    box-shadow: 3px 4px 0 rgba(0,0,0,.4);
+  }
+  .guide:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 rgba(0,0,0,.4); }
+  .guide .qbadge {
+    width: 20px; height: 20px; background: var(--wood-dark); color: #fff;
+    display: grid; place-items: center; border: 2px solid var(--wood-darkest);
+  }
+
+  /* hover labels on buildings */
+  .hot { cursor: pointer; }
+  .hot:hover { filter: brightness(1.08); }
+</style>
+</head>
+<body>
+<div class="stage">
+  <svg class="scene" viewBox="0 0 1024 576" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#6db8e6"/>
+        <stop offset=".55" stop-color="#9fd2ef"/>
+        <stop offset="1" stop-color="#cdeaf6"/>
+      </linearGradient>
+      <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#6fb2da"/>
+        <stop offset="1" stop-color="#3d7fb3"/>
+      </linearGradient>
+      <radialGradient id="sunrad" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#fff7cc" stop-opacity=".95"/>
+        <stop offset="1" stop-color="#ffe680" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#7fb352"/>
+        <stop offset="1" stop-color="#558433"/>
+      </linearGradient>
+    </defs>
+
+    <!-- SKY -->
+    <rect x="0" y="0" width="1024" height="340" fill="url(#sky)"/>
+
+    <!-- SUN + glow -->
+    <circle class="sunglow" cx="812" cy="150" r="120" fill="url(#sunrad)"/>
+    <g>
+      <circle cx="812" cy="150" r="40" fill="#fff2b0"/>
+      <circle cx="812" cy="150" r="32" fill="#ffe066"/>
+      <g stroke="#ffe680" stroke-width="4" opacity=".7">
+        <line x1="812" y1="92" x2="812" y2="74"/>
+        <line x1="812" y1="208" x2="812" y2="226"/>
+        <line x1="754" y1="150" x2="736" y2="150"/>
+        <line x1="870" y1="150" x2="888" y2="150"/>
+        <line x1="771" y1="109" x2="758" y2="96"/>
+        <line x1="853" y1="191" x2="866" y2="204"/>
+        <line x1="853" y1="109" x2="866" y2="96"/>
+        <line x1="771" y1="191" x2="758" y2="204"/>
+      </g>
+    </g>
+
+    <!-- CLOUDS -->
+    <g fill="#ffffff" opacity=".95">
+      <g class="cloud" style="animation-duration:80s">
+        <ellipse cx="180" cy="80" rx="46" ry="20"/><ellipse cx="220" cy="68" rx="34" ry="22"/><ellipse cx="140" cy="90" rx="30" ry="16"/>
+      </g>
+      <g class="cloud" style="animation-duration:120s;animation-delay:-40s">
+        <ellipse cx="520" cy="60" rx="40" ry="17"/><ellipse cx="556" cy="50" rx="28" ry="18"/>
+      </g>
+      <g class="cloud" style="animation-duration:100s;animation-delay:-70s">
+        <ellipse cx="380" cy="120" rx="34" ry="14"/><ellipse cx="410" cy="112" rx="24" ry="15"/>
+      </g>
+    </g>
+    <!-- BIRDS -->
+    <g class="bird" stroke="#3a3f4a" stroke-width="3" fill="none" opacity=".8">
+      <path d="M610 110 q8 -8 16 0 q8 -8 16 0"/>
+      <path d="M650 96 q6 -6 12 0 q6 -6 12 0"/>
+    </g>
+
+    <!-- MOUNTAINS -->
+    <g>
+      <polygon points="-20,310 120,150 260,310" fill="var(--mtn-3)"/>
+      <polygon points="160,310 330,120 500,310" fill="var(--mtn-2)"/>
+      <polygon points="430,310 590,160 760,310" fill="var(--mtn-3)"/>
+      <polygon points="620,310 820,130 1010,310" fill="var(--mtn-2)"/>
+      <polygon points="860,310 1010,180 1044,310" fill="var(--mtn-3)"/>
+      <!-- snow caps -->
+      <polygon points="330,120 360,165 300,165" fill="#e9eef3"/>
+      <polygon points="590,160 614,196 566,196" fill="#e9eef3"/>
+      <polygon points="820,130 848,172 792,172" fill="#e9eef3"/>
+      <!-- solid far-shore ground strip — trees stand on this -->
+      <rect x="0" y="296" width="1024" height="46" fill="#4a7a30"/>
+      <!-- tonal bands for ground depth -->
+      <rect x="0" y="320" width="1024" height="10" fill="#3f6e2a"/>
+      <rect x="0" y="330" width="1024" height="8" fill="#345c22"/>
+      <!-- cliff/bank edge where ground meets water -->
+      <rect x="0" y="334" width="1024" height="6" fill="#6b4a22"/>
+      <rect x="0" y="337" width="1024" height="3" fill="#4a3018"/>
+      <!-- pine band (dark canopy base) -->
+      <rect x="0" y="292" width="1024" height="18" fill="var(--pine-dark)"/>
+    </g>
+    <!-- pine row -->
+    <g fill="var(--pine)">
+      <g id="pines"></g>
+    </g>
+
+    <!-- WATER — starts below the far shore ground -->
+    <rect x="0" y="338" width="1024" height="82" fill="url(#water)"/>
+    <g class="wave-shine" stroke="#bfe4f5" stroke-width="3" opacity=".6">
+      <line x1="40" y1="358" x2="120" y2="358"/>
+      <line x1="200" y1="370" x2="300" y2="370"/>
+      <line x1="430" y1="360" x2="520" y2="360"/>
+      <line x1="640" y1="374" x2="740" y2="374"/>
+      <line x1="860" y1="362" x2="960" y2="362"/>
+      <line x1="120" y1="390" x2="210" y2="390"/>
+      <line x1="560" y1="396" x2="660" y2="396"/>
+    </g>
+    <!-- sun reflection -->
+    <rect x="792" y="338" width="40" height="82" fill="#fff2b0" opacity=".3"/>
+
+    <!-- BOAT -->
+    <g class="boat" transform="translate(210,358)">
+      <rect x="-2" y="-30" width="3" height="30" fill="var(--wood-dark)"/>
+      <polygon points="2,-30 30,-12 2,-12" fill="#e8e0cf"/>
+      <path d="M-26,0 L26,0 L20,12 L-20,12 Z" fill="var(--wood-mid)"/>
+      <rect x="-26" y="-2" width="52" height="4" fill="var(--wood-dark)"/>
+    </g>
+
+    <!-- GRASS foreground -->
+    <path d="M0,392 Q256,372 512,388 T1024,384 L1024,576 L0,576 Z" fill="url(#grass)"/>
+    <path d="M0,420 Q256,406 512,418 T1024,414 L1024,576 L0,576 Z" fill="var(--grass-2)" opacity=".5"/>
+    <g id="flowers"></g>
+
+    <!-- ground path under board -->
+    <ellipse cx="512" cy="540" rx="150" ry="34" fill="#b9905a" opacity=".5"/>
+    <g id="cobbles"></g>
+  </svg>
+
+  <!-- BUILDINGS drawn as a second SVG layer so HTML labels can sit cleanly -->
+  <svg class="scene" viewBox="0 0 1024 576" preserveAspectRatio="xMidYMid slice" style="position:absolute">
+    <!-- palms (between houses) -->
+    <g id="palms"></g>
+
+    <!-- ============ FAR LEFT: REPOSE ============ -->
+    <g class="hot" transform="translate(70,300)">
+      <rect x="14" y="120" width="8" height="40" fill="var(--wood-dark)"/>
+      <rect x="118" y="120" width="8" height="40" fill="var(--wood-dark)"/>
+      <rect x="0" y="60" width="140" height="70" fill="var(--wood-light)"/>
+      <rect x="0" y="60" width="140" height="70" fill="none" stroke="var(--wood-darkest)" stroke-width="3"/>
+      <!-- plank lines -->
+      <g stroke="var(--wood-mid)" stroke-width="2" opacity=".6">
+        <line x1="0" y1="78" x2="140" y2="78"/><line x1="0" y1="96" x2="140" y2="96"/><line x1="0" y1="114" x2="140" y2="114"/>
+      </g>
+      <polygon points="-10,60 70,18 150,60" fill="var(--roof)"/>
+      <polygon points="-10,60 70,18 150,60" fill="none" stroke="var(--roof-dark)" stroke-width="3"/>
+      <!-- red door -->
+      <rect x="58" y="86" width="26" height="44" fill="#b23a2e"/>
+      <rect x="58" y="86" width="26" height="44" fill="none" stroke="var(--wood-darkest)" stroke-width="2"/>
+      <!-- hammock -->
+      <path d="M6,98 Q24,118 42,98" stroke="#d9c089" stroke-width="4" fill="none"/>
+      <!-- sign -->
+      <rect x="40" y="64" width="60" height="18" fill="var(--sign)" stroke="var(--wood-darkest)" stroke-width="2"/>
+      <text x="70" y="77" text-anchor="middle" font-family="'Press Start 2P'" font-size="9" fill="var(--ink)">REPOSE</text>
+    </g>
+
+    <!-- ============ INNER LEFT: LEARN ============ -->
+    <g class="hot" transform="translate(218,344)">
+      <rect x="14" y="104" width="8" height="36" fill="var(--wood-dark)"/>
+      <rect x="104" y="104" width="8" height="36" fill="var(--wood-dark)"/>
+      <rect x="0" y="50" width="126" height="64" fill="var(--wood-light)"/>
+      <rect x="0" y="50" width="126" height="64" fill="none" stroke="var(--wood-darkest)" stroke-width="3"/>
+      <g stroke="var(--wood-mid)" stroke-width="2" opacity=".6"><line x1="0" y1="68" x2="126" y2="68"/><line x1="0" y1="86" x2="126" y2="86"/><line x1="0" y1="104" x2="126" y2="104"/></g>
+      <polygon points="-8,50 63,14 134,50" fill="var(--roof)"/>
+      <polygon points="-8,50 63,14 134,50" fill="none" stroke="var(--roof-dark)" stroke-width="3"/>
+      <!-- bookshelf + globe -->
+      <rect x="10" y="78" width="22" height="30" fill="#6b4a2c"/>
+      <g fill="#cf6b4a"><rect x="12" y="80" width="4" height="12"/><rect x="18" y="80" width="4" height="12"/><rect x="24" y="80" width="4" height="12"/></g>
+      <circle cx="96" cy="92" r="9" fill="#3f8fb0"/><circle cx="96" cy="92" r="9" fill="none" stroke="var(--wood-darkest)" stroke-width="1.5"/>
+      <rect x="36" y="54" width="56" height="18" fill="var(--sign)" stroke="var(--wood-darkest)" stroke-width="2"/>
+      <text x="64" y="67" text-anchor="middle" font-family="'Press Start 2P'" font-size="9" fill="var(--ink)">LEARN</text>
+    </g>
+    <!-- cat -->
+    <g transform="translate(320,476)" fill="#8a8a8a"><ellipse cx="0" cy="6" rx="12" ry="5"/><circle cx="-10" cy="2" r="4"/><path d="M10,6 q8,-2 6,-10" stroke="#8a8a8a" stroke-width="2" fill="none"/></g>
+
+    <!-- ============ CENTER: WATCHTOWER ============ -->
+    <g class="hot" transform="translate(430,86)">
+      <!-- stilts -->
+      <rect x="22" y="150" width="10" height="150" fill="var(--wood-dark)"/>
+      <rect x="130" y="150" width="10" height="150" fill="var(--wood-dark)"/>
+      <!-- staircase -->
+      <g fill="var(--wood-mid)" stroke="var(--wood-darkest)" stroke-width="1.5">
+        <rect x="52" y="296" width="58" height="8"/><rect x="55" y="284" width="52" height="8"/>
+        <rect x="58" y="272" width="46" height="8"/><rect x="61" y="260" width="40" height="8"/>
+        <rect x="64" y="248" width="34" height="8"/><rect x="67" y="236" width="28" height="8"/>
+        <rect x="70" y="224" width="22" height="8"/><rect x="73" y="212" width="16" height="8"/>
+      </g>
+      <!-- handrails -->
+      <line x1="50" y1="300" x2="72" y2="206" stroke="var(--wood-dark)" stroke-width="3"/>
+      <line x1="112" y1="300" x2="90" y2="206" stroke="var(--wood-dark)" stroke-width="3"/>
+      <!-- booth -->
+      <rect x="40" y="96" width="82" height="78" fill="var(--wood-light)"/>
+      <rect x="40" y="96" width="82" height="78" fill="none" stroke="var(--wood-darkest)" stroke-width="3"/>
+      <g stroke="var(--wood-mid)" stroke-width="2" opacity=".6"><line x1="40" y1="116" x2="122" y2="116"/><line x1="40" y1="138" x2="122" y2="138"/></g>
+      <!-- guard window -->
+      <rect x="54" y="110" width="34" height="40" fill="#23303f"/>
+      <circle cx="71" cy="124" r="9" fill="#d9a06b"/><rect x="62" y="118" width="18" height="7" fill="#2b3b66"/>
+      <rect x="63" y="132" width="16" height="16" fill="#2b3b66"/>
+      <!-- keypad -->
+      <rect x="96" y="118" width="18" height="24" fill="#1f6b4a" stroke="var(--wood-darkest)" stroke-width="1.5"/>
+      <g fill="#7be0a8"><rect x="99" y="122" width="4" height="4"/><rect x="105" y="122" width="4" height="4"/><rect x="99" y="128" width="4" height="4"/><rect x="105" y="128" width="4" height="4"/><rect x="99" y="134" width="4" height="4"/><rect x="105" y="134" width="4" height="4"/></g>
+      <!-- roof -->
+      <polygon points="28,96 81,52 134,96" fill="var(--roof)"/>
+      <polygon points="28,96 81,52 134,96" fill="none" stroke="var(--roof-dark)" stroke-width="3"/>
+      <!-- roof guard + telescope -->
+      <circle cx="70" cy="40" r="8" fill="#d9a06b"/><rect x="62" y="44" width="16" height="14" fill="#2b3b66"/><rect x="61" y="32" width="18" height="7" fill="#2b3b66"/>
+      <line x1="76" y1="40" x2="98" y2="30" stroke="#444" stroke-width="5"/>
+      <!-- flag pole + flag -->
+      <line x1="104" y1="56" x2="104" y2="6" stroke="var(--wood-darkest)" stroke-width="3"/>
+      <polygon class="flag" points="104,8 138,16 104,26" fill="#f2c33d"/>
+      <!-- tower sign -->
+      <rect x="44" y="160" width="74" height="16" fill="var(--sign)" stroke="var(--wood-darkest)" stroke-width="2"/>
+      <text x="81" y="172" text-anchor="middle" font-family="'Press Start 2P'" font-size="8" fill="var(--ink)">WATCHTOWER</text>
+    </g>
+
+    <!-- ============ INNER RIGHT: MY LOGS ============ -->
+    <g class="hot" transform="translate(688,320)">
+      <rect x="14" y="116" width="8" height="40" fill="var(--wood-dark)"/>
+      <rect x="112" y="116" width="8" height="40" fill="var(--wood-dark)"/>
+      <rect x="0" y="56" width="134" height="68" fill="var(--wood-light)"/>
+      <rect x="0" y="56" width="134" height="68" fill="none" stroke="var(--wood-darkest)" stroke-width="3"/>
+      <g stroke="var(--wood-mid)" stroke-width="2" opacity=".6"><line x1="0" y1="74" x2="134" y2="74"/><line x1="0" y1="92" x2="134" y2="92"/><line x1="0" y1="110" x2="134" y2="110"/></g>
+      <polygon points="-10,56 67,18 144,56" fill="var(--roof)"/>
+      <polygon points="-10,56 67,18 144,56" fill="none" stroke="var(--roof-dark)" stroke-width="3"/>
+      <!-- desk + open ledger -->
+      <rect x="44" y="96" width="50" height="10" fill="#6b4a2c"/>
+      <g transform="translate(46,80)"><polygon points="0,16 22,12 22,2 0,6" fill="#f3ead3"/><polygon points="44,16 22,12 22,2 44,6" fill="#e7dcc0"/><line x1="22" y1="2" x2="22" y2="16" stroke="#b8a87f" stroke-width="2"/></g>
+      <rect x="36" y="60" width="62" height="18" fill="var(--sign)" stroke="var(--wood-darkest)" stroke-width="2"/>
+      <text x="67" y="73" text-anchor="middle" font-family="'Press Start 2P'" font-size="9" fill="var(--ink)">MY LOGS</text>
+    </g>
+    <!-- dog -->
+    <g transform="translate(812,486)" fill="#8a5a2c"><ellipse cx="0" cy="4" rx="13" ry="6"/><circle cx="11" cy="0" r="5"/><rect x="13" y="-4" width="4" height="5"/><path d="M-12,4 q-6,-2 -5,-8" stroke="#8a5a2c" stroke-width="3" fill="none"/></g>
+
+    <!-- ============ FAR RIGHT: OPTIONS ============ -->
+    <g class="hot" transform="translate(842,330)">
+      <rect x="14" y="116" width="8" height="40" fill="var(--wood-dark)"/>
+      <rect x="118" y="116" width="8" height="40" fill="var(--wood-dark)"/>
+      <rect x="0" y="56" width="140" height="68" fill="var(--wood-light)"/>
+      <rect x="0" y="56" width="140" height="68" fill="none" stroke="var(--wood-darkest)" stroke-width="3"/>
+      <g stroke="var(--wood-mid)" stroke-width="2" opacity=".6"><line x1="0" y1="74" x2="140" y2="74"/><line x1="0" y1="92" x2="140" y2="92"/><line x1="0" y1="110" x2="140" y2="110"/></g>
+      <polygon points="-10,56 70,18 150,56" fill="var(--roof)"/>
+      <polygon points="-10,56 70,18 150,56" fill="none" stroke="var(--roof-dark)" stroke-width="3"/>
+      <!-- red toolbox + tools -->
+      <rect x="50" y="100" width="30" height="16" fill="#c4452f" stroke="var(--wood-darkest)" stroke-width="1.5"/>
+      <rect x="60" y="96" width="10" height="5" fill="#8a2f20"/>
+      <rect x="92" y="104" width="16" height="5" fill="#9a9a9a"/>
+      <rect x="40" y="60" width="58" height="18" fill="var(--sign)" stroke="var(--wood-darkest)" stroke-width="2"/>
+      <text x="69" y="73" text-anchor="middle" font-family="'Press Start 2P'" font-size="9" fill="var(--ink)">OPTIONS</text>
+    </g>
+
+    <!-- ============ COMMUNITY BOARD (foreground) ============ -->
+    <g class="hot" transform="translate(372,398)">
+      <!-- posts -->
+      <rect x="16" y="110" width="10" height="44" fill="var(--wood-dark)"/>
+      <rect x="254" y="110" width="10" height="44" fill="var(--wood-dark)"/>
+      <!-- board -->
+      <rect x="0" y="0" width="280" height="120" fill="var(--wood-mid)"/>
+      <rect x="0" y="0" width="280" height="120" fill="none" stroke="var(--wood-darkest)" stroke-width="4"/>
+      <rect x="0" y="0" width="280" height="16" fill="var(--wood-dark)"/>
+      <g stroke="var(--wood-dark)" stroke-width="2" opacity=".5"><line x1="0" y1="40" x2="280" y2="40"/><line x1="0" y1="80" x2="280" y2="80"/></g>
+
+      <!-- notice 1: Fake POS login (card) -->
+      <g transform="translate(14,24)">
+        <rect width="78" height="86" fill="var(--paper)" stroke="var(--wood-darkest)" stroke-width="2"/>
+        <rect x="14" y="10" width="50" height="30" fill="#3f6fb0" stroke="var(--wood-darkest)" stroke-width="1.5"/>
+        <rect x="14" y="18" width="50" height="6" fill="#1f3a66"/>
+        <rect x="20" y="30" width="20" height="4" fill="#cfe0f5"/>
+        <text x="39" y="54" text-anchor="middle" font-family="Inter" font-weight="700" font-size="9" fill="var(--ink)">Fake POS</text>
+        <text x="39" y="65" text-anchor="middle" font-family="Inter" font-weight="700" font-size="9" fill="var(--ink)">login</text>
+        <rect x="12" y="72" width="54" height="7" fill="#d8c79c" stroke="var(--wood-darkest)" stroke-width="1"/>
+        <rect x="12" y="72" width="40" height="7" fill="#c4452f"/>
+      </g>
+      <!-- notice 2: Fake parcel form (box) -->
+      <g transform="translate(101,24)">
+        <rect width="78" height="86" fill="var(--paper)" stroke="var(--wood-darkest)" stroke-width="2"/>
+        <g transform="translate(24,8)"><polygon points="0,8 15,0 30,8 30,28 15,36 0,28" fill="#b07a4e" stroke="var(--wood-darkest)" stroke-width="1.5"/><line x1="0" y1="8" x2="15" y2="16" stroke="var(--wood-darkest)" stroke-width="1.5"/><line x1="30" y1="8" x2="15" y2="16" stroke="var(--wood-darkest)" stroke-width="1.5"/><line x1="15" y1="16" x2="15" y2="36" stroke="var(--wood-darkest)" stroke-width="1.5"/></g>
+        <text x="39" y="54" text-anchor="middle" font-family="Inter" font-weight="700" font-size="9" fill="var(--ink)">Fake parcel</text>
+        <text x="39" y="65" text-anchor="middle" font-family="Inter" font-weight="700" font-size="9" fill="var(--ink)">form</text>
+        <rect x="12" y="72" width="54" height="7" fill="#d8c79c" stroke="var(--wood-darkest)" stroke-width="1"/>
+        <rect x="12" y="72" width="30" height="7" fill="#d68b1a"/>
+      </g>
+      <!-- notice 3: Fake tax form (doc) -->
+      <g transform="translate(188,24)">
+        <rect width="78" height="86" fill="var(--paper)" stroke="var(--wood-darkest)" stroke-width="2"/>
+        <g transform="translate(26,8)"><rect width="26" height="32" fill="#dff0df" stroke="var(--wood-darkest)" stroke-width="1.5"/><g stroke="#4a8a3a" stroke-width="2"><line x1="5" y1="8" x2="21" y2="8"/><line x1="5" y1="14" x2="21" y2="14"/><line x1="5" y1="20" x2="15" y2="20"/></g></g>
+        <text x="39" y="54" text-anchor="middle" font-family="Inter" font-weight="700" font-size="9" fill="var(--ink)">Fake tax</text>
+        <text x="39" y="65" text-anchor="middle" font-family="Inter" font-weight="700" font-size="9" fill="var(--ink)">form</text>
+        <rect x="12" y="72" width="54" height="7" fill="#d8c79c" stroke="var(--wood-darkest)" stroke-width="1"/>
+        <rect x="12" y="72" width="48" height="7" fill="#4a8a3a"/>
+      </g>
+    </g>
+  </svg>
+
+  <!-- HTML UI overlay -->
+  <div class="ui">
+    <div class="banner">
+      <h1>KampongWatch</h1>
+      <small>WATCH · WARN · PROTECT THE VILLAGE</small>
+    </div>
+
+    <div class="widget">
+      <div class="row">
+        <span class="ico">
+          <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="#dfe8f5" stroke="#1a2434" stroke-width="2"/><line x1="10" y1="10" x2="10" y2="5" stroke="#1a2434" stroke-width="2"/><line x1="10" y1="10" x2="13" y2="11" stroke="#1a2434" stroke-width="2"/></svg>
+        </span>
+        <span class="txt" id="clock">11:34 AM</span>
+      </div>
+      <div class="row">
+        <span class="ico">
+          <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="5" fill="#ffd84d"/><g stroke="#ffd84d" stroke-width="2"><line x1="10" y1="1" x2="10" y2="3"/><line x1="10" y1="17" x2="10" y2="19"/><line x1="1" y1="10" x2="3" y2="10"/><line x1="17" y1="10" x2="19" y2="10"/><line x1="3.5" y1="3.5" x2="5" y2="5"/><line x1="15" y1="15" x2="16.5" y2="16.5"/><line x1="16.5" y1="3.5" x2="15" y2="5"/><line x1="5" y1="15" x2="3.5" y2="16.5"/></g></svg>
+        </span>
+        <span class="txt">Sunny</span>
+      </div>
+    </div>
+
+    <button class="guide">
+      <span class="qbadge">?</span>
+      VILLAGE GUIDE
+    </button>
+  </div>
+</div>
+
+<script>
+  // procedural pine row
+  (function(){
+    const ns="http://www.w3.org/2000/svg";
+    const g=document.getElementById('pines');
+    for(let x=-10;x<1040;x+=26){
+      const h=14+Math.round(Math.sin(x)*4)+10;
+      const p=document.createElementNS(ns,'polygon');
+      p.setAttribute('points',`${x},${296} ${x+9},${296-h} ${x+18},${296}`);
+      p.setAttribute('fill', x%52<26 ? 'var(--pine)' : 'var(--pine-dark)');
+      g.appendChild(p);
+    }
+  })();
+
+  // wildflowers
+  (function(){
+    const ns="http://www.w3.org/2000/svg";
+    const g=document.getElementById('flowers');
+    const cols=['#f2d24a','#e8607a','#ffffff','#c77ad6','#ff9d3d'];
+    for(let i=0;i<150;i++){
+      const x=Math.random()*1024, y=420+Math.random()*150;
+      const c=cols[(Math.random()*cols.length)|0];
+      const d=document.createElementNS(ns,'circle');
+      d.setAttribute('cx',x); d.setAttribute('cy',y); d.setAttribute('r', 1.6+Math.random()*1.6);
+      d.setAttribute('fill',c); d.setAttribute('opacity', .85);
+      g.appendChild(d);
+      // grass blade
+      if(Math.random()<.4){
+        const b=document.createElementNS(ns,'line');
+        b.setAttribute('x1',x); b.setAttribute('y1',y+2); b.setAttribute('x2',x+(Math.random()*4-2)); b.setAttribute('y2',y-5);
+        b.setAttribute('stroke','var(--grass-3)'); b.setAttribute('stroke-width','1.5'); b.setAttribute('opacity','.5');
+        g.appendChild(b);
+      }
+    }
+  })();
+
+  // cobbles under board
+  (function(){
+    const ns="http://www.w3.org/2000/svg";
+    const g=document.getElementById('cobbles');
+    for(let i=0;i<22;i++){
+      const x=400+Math.random()*224, y=520+Math.random()*30;
+      const e=document.createElementNS(ns,'ellipse');
+      e.setAttribute('cx',x); e.setAttribute('cy',y); e.setAttribute('rx',5+Math.random()*5); e.setAttribute('ry',3+Math.random()*2);
+      e.setAttribute('fill', i%2?'#9a9a9a':'#b5b5b5'); e.setAttribute('opacity','.7');
+      g.appendChild(e);
+    }
+  })();
+
+  // simple palms between houses
+  (function(){
+    const ns="http://www.w3.org/2000/svg";
+    const g=document.getElementById('palms');
+    const spots=[[176,300],[360,316],[636,300],[820,300],[986,316]];
+    spots.forEach(([x,y])=>{
+      const grp=document.createElementNS(ns,'g');
+      grp.setAttribute('transform',`translate(${x},${y})`);
+      grp.innerHTML=`<rect x="-4" y="0" width="8" height="110" fill="#7a5230"/>
+        <g fill="#3f9b4c" stroke="#246b35" stroke-width="1">
+          <path d="M0,2 q-34,-6 -44,14 q26,-10 44,2"/>
+          <path d="M0,2 q34,-6 44,14 q-26,-10 -44,2"/>
+          <path d="M0,0 q-20,-26 -42,-26 q24,4 42,14"/>
+          <path d="M0,0 q20,-26 42,-26 q-24,4 -42,14"/>
+          <path d="M0,-2 q0,-30 0,-34 q6,18 4,30"/>
+        </g>
+        <g fill="#7a4a22"><circle cx="-5" cy="6" r="3"/><circle cx="5" cy="7" r="3"/><circle cx="0" cy="10" r="3"/></g>`;
+      g.appendChild(grp);
+    });
+  })();
+
+  // live clock
+  (function(){
+    const el=document.getElementById('clock');
+    function tick(){
+      const d=new Date();
+      let h=d.getHours(), m=d.getMinutes();
+      const ap=h>=12?'PM':'AM'; h=h%12||12;
+      el.textContent=`${h}:${String(m).padStart(2,'0')} ${ap}`;
+    }
+    tick(); setInterval(tick,10000);
+  })();
+</script>
+</body>
+</html>

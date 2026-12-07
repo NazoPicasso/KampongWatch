@@ -1,0 +1,570 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1500" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <!-- ============================================================ -->
+  <!-- KampongWatch — Full App Wireframe                            -->
+  <!-- Low-fi grayscale; arrows show navigation between screens.    -->
+  <!-- ============================================================ -->
+
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e6fa8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#a83a3a"/>
+    </marker>
+    <pattern id="hatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#ccc" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <style>
+    .box       { fill: #fafafa; stroke: #222; stroke-width: 2; }
+    .box-hub   { fill: #fff8e1; stroke: #222; stroke-width: 3; }
+    .box-stub  { fill: url(#hatch); stroke: #777; stroke-width: 2; stroke-dasharray: 6 4; }
+    .panel-title { font-size: 14px; font-weight: 700; fill: #111; letter-spacing: 0.08em; }
+    .panel-sub   { font-size: 11px; fill: #555; }
+    .label       { font-size: 11px; fill: #333; }
+    .label-sm    { font-size: 10px; fill: #555; }
+    .ph-box      { fill: #eee; stroke: #aaa; stroke-width: 1; }
+    .ph-input    { fill: #fff; stroke: #888; stroke-width: 1; }
+    .ph-btn      { fill: #333; stroke: #111; }
+    .ph-btn-txt  { font-size: 10px; fill: #fff; font-weight: 700; letter-spacing: 0.05em; }
+    .ph-tab-on   { fill: #333; }
+    .ph-tab-off  { fill: #ddd; stroke: #999; }
+    .ph-tab-txt-on  { font-size: 9px; fill: #fff; font-weight: 700; }
+    .ph-tab-txt-off { font-size: 9px; fill: #333; }
+    .nav-line  { stroke: #444; stroke-width: 1.5; fill: none; }
+    .nav-line-blue { stroke: #1e6fa8; stroke-width: 1.5; fill: none; stroke-dasharray: 5 3; }
+    .nav-line-red  { stroke: #a83a3a; stroke-width: 1.8; fill: none; }
+    .nav-label { font-size: 10px; fill: #1e6fa8; font-style: italic; }
+    .nav-label-red { font-size: 10px; fill: #a83a3a; font-style: italic; font-weight: 700; }
+    .legend-txt { font-size: 11px; fill: #333; }
+    .title { font-size: 22px; font-weight: 700; fill: #111; letter-spacing: 0.05em; }
+    .sub   { font-size: 12px; fill: #666; }
+  </style>
+
+  <!-- TITLE BAR -->
+  <text x="900" y="44" text-anchor="middle" class="title">KAMPONGWATCH — APP WIREFRAME</text>
+  <text x="900" y="66" text-anchor="middle" class="sub">All screens · navigation flow · first-launch tour</text>
+
+  <!-- ============================================================ -->
+  <!-- TOP ROW: Village Guide + Tour overlay                        -->
+  <!-- ============================================================ -->
+
+  <!-- VILLAGE GUIDE PANEL (top-left) -->
+  <g transform="translate(60,100)">
+    <rect class="box" width="300" height="320" rx="4"/>
+    <rect x="0" y="0" width="300" height="34" fill="#222"/>
+    <text x="12" y="22" fill="#fff" class="panel-title">VILLAGE GUIDE</text>
+    <text x="282" y="22" fill="#fff" font-size="14" text-anchor="end">—</text>
+    <text x="12" y="52" class="panel-sub">A 60-second tour of the prototype</text>
+
+    <!-- Tabs -->
+    <rect x="12" y="64"  width="86" height="22" class="ph-tab-on"/>
+    <text x="55" y="79" text-anchor="middle" class="ph-tab-txt-on">1 · TOUR</text>
+    <rect x="100" y="64" width="92" height="22" class="ph-tab-off"/>
+    <text x="146" y="79" text-anchor="middle" class="ph-tab-txt-off">2 · WORKFLOW</text>
+    <rect x="194" y="64" width="94" height="22" class="ph-tab-off"/>
+    <text x="241" y="79" text-anchor="middle" class="ph-tab-txt-off">3 · BACKEND</text>
+
+    <!-- Replay button -->
+    <rect x="12" y="98" width="276" height="34" fill="#a83a3a" stroke="#111" stroke-width="2"/>
+    <text x="150" y="120" text-anchor="middle" class="ph-btn-txt">▶ TAKE THE INTERACTIVE TOUR</text>
+
+    <!-- Tour list rows -->
+    <g transform="translate(12,148)">
+      <circle cx="8" cy="8" r="6" fill="#a83a3a"/>
+      <text x="22" y="11" class="label" font-weight="700">THE WATCHTOWER</text>
+      <text x="22" y="25" class="label-sm">Paste a URL — verdict in &lt;1s</text>
+    </g>
+    <g transform="translate(12,198)">
+      <circle cx="8" cy="8" r="6" fill="#7a3d1f"/>
+      <text x="22" y="11" class="label" font-weight="700">COMMUNITY BOARD</text>
+      <text x="22" y="25" class="label-sm">Trending + recently flagged</text>
+    </g>
+    <g transform="translate(12,248)">
+      <circle cx="8" cy="8" r="6" fill="#9b3a2c"/>
+      <text x="22" y="11" class="label" font-weight="700">FOUR HOUSES</text>
+      <text x="22" y="25" class="label-sm">Report · Learn · Logs · Options</text>
+    </g>
+
+    <text x="150" y="305" text-anchor="middle" class="label-sm" font-style="italic">[ collapses to ? FAB ]</text>
+  </g>
+
+  <!-- INTERACTIVE TOUR OVERLAY (top-right) -->
+  <g transform="translate(1440,100)">
+    <rect class="box" width="300" height="320" rx="4"/>
+    <text x="150" y="22" text-anchor="middle" class="panel-title" fill="#a83a3a">INTERACTIVE TOUR</text>
+    <text x="150" y="40" text-anchor="middle" class="panel-sub">First-launch · 8 steps · auto-play</text>
+
+    <!-- Dark backdrop indication -->
+    <rect x="12" y="56" width="276" height="160" fill="#222" opacity="0.85"/>
+    <!-- Spotlight cutout -->
+    <rect x="100" y="80" width="100" height="60" fill="#fafafa" stroke="#fff" stroke-width="3"/>
+    <text x="150" y="116" text-anchor="middle" class="label-sm" fill="#222">[ target ]</text>
+    <text x="20" y="206" class="label-sm" fill="#eee">↑ dark backdrop with spotlight cutout</text>
+
+    <!-- Speech bubble -->
+    <rect x="20" y="226" width="260" height="80" fill="#fff8e1" stroke="#222" stroke-width="2"/>
+    <text x="32" y="244" class="label-sm" font-weight="700">02 / 08</text>
+    <text x="248" y="244" text-anchor="end" class="label-sm" fill="#a83a3a">SKIP ✕</text>
+    <text x="32" y="262" class="label" font-weight="700">THE WATCHTOWER</text>
+    <text x="32" y="278" class="label-sm">Paste a URL or SMS — verdict in &lt;1s</text>
+    <!-- dots -->
+    <g transform="translate(105,290)">
+      <circle cx="0" cy="0" r="3" fill="#777"/>
+      <circle cx="10" cy="0" r="4" fill="#a83a3a"/>
+      <circle cx="20" cy="0" r="3" fill="#ccc"/>
+      <circle cx="30" cy="0" r="3" fill="#ccc"/>
+      <circle cx="40" cy="0" r="3" fill="#ccc"/>
+      <circle cx="50" cy="0" r="3" fill="#ccc"/>
+    </g>
+    <rect x="32"  y="296" width="50" height="14" fill="#ddd" stroke="#222"/>
+    <text x="57" y="306" text-anchor="middle" font-size="8" fill="#222">← BACK</text>
+    <rect x="218" y="296" width="50" height="14" fill="#a83a3a" stroke="#111"/>
+    <text x="243" y="306" text-anchor="middle" font-size="8" fill="#fff">NEXT →</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- CENTER: VILLAGE SCENE (the hub)                              -->
+  <!-- ============================================================ -->
+  <g transform="translate(450,100)">
+    <rect class="box-hub" width="900" height="320" rx="4"/>
+    <text x="450" y="24" text-anchor="middle" class="panel-title">VILLAGE SCENE (main hub)</text>
+    <text x="450" y="40" text-anchor="middle" class="panel-sub">SVG pixel-art · full viewport · day/night themes</text>
+
+    <!-- Sky + mountains stripe -->
+    <rect x="20" y="56" width="860" height="120" fill="#dfeef6" stroke="#888" stroke-width="1"/>
+    <polygon points="20,176 140,116 240,156 380,100 520,150 660,110 800,150 880,130 880,176" fill="#aac9a6" stroke="#888"/>
+    <!-- Sun -->
+    <circle cx="800" cy="90" r="14" fill="#ffe6a0" stroke="#888"/>
+    <!-- Ground -->
+    <rect x="20" y="176" width="860" height="124" fill="#d6e8c2" stroke="#888"/>
+
+    <!-- Buildings (silhouette boxes) -->
+    <!-- Report house -->
+    <rect x="60"  y="208" width="80" height="60" fill="#eee" stroke="#333"/>
+    <text x="100" y="244" text-anchor="middle" class="label" font-weight="700">REPORT</text>
+    <!-- Learn -->
+    <rect x="180" y="218" width="80" height="50" fill="#eee" stroke="#333"/>
+    <text x="220" y="248" text-anchor="middle" class="label" font-weight="700">LEARN</text>
+    <!-- Watchtower -->
+    <rect x="400" y="100" width="80" height="170" fill="#eee" stroke="#333"/>
+    <text x="440" y="180" text-anchor="middle" class="label" font-weight="700">WATCH-</text>
+    <text x="440" y="194" text-anchor="middle" class="label" font-weight="700">TOWER</text>
+    <!-- My Logs -->
+    <rect x="620" y="218" width="80" height="50" fill="#eee" stroke="#333"/>
+    <text x="660" y="246" text-anchor="middle" class="label" font-weight="700">MY LOGS</text>
+    <!-- Options -->
+    <rect x="740" y="208" width="80" height="60" fill="#eee" stroke="#333"/>
+    <text x="780" y="244" text-anchor="middle" class="label" font-weight="700">OPTIONS</text>
+
+    <!-- Billboard -->
+    <rect x="370" y="240" width="160" height="55" fill="#fff" stroke="#333"/>
+    <text x="450" y="262" text-anchor="middle" class="label" font-weight="700">COMMUNITY</text>
+    <text x="450" y="278" text-anchor="middle" class="label" font-weight="700">BOARD</text>
+
+    <!-- Banner -->
+    <text x="450" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="#222">KampongWatch — WATCH · WARN · PROTECT</text>
+
+    <!-- Village Guide FAB -->
+    <rect x="30"  y="306" width="20" height="12" fill="#fff" stroke="#222"/>
+    <text x="56"  y="316" class="label-sm">? VILLAGE GUIDE  (bottom-left FAB)</text>
+
+    <!-- Tweaks panel hint -->
+    <rect x="780" y="306" width="80" height="12" fill="#fff" stroke="#222"/>
+    <text x="820" y="316" text-anchor="middle" class="label-sm">⚙ Tweaks</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- MIDDLE ROW: Watchtower + Community Board                     -->
+  <!-- ============================================================ -->
+
+  <!-- WATCHTOWER PAGE -->
+  <g transform="translate(60,500)">
+    <rect class="box" width="540" height="440" rx="4"/>
+    <rect x="0" y="0" width="540" height="36" fill="#a83a3a"/>
+    <text x="14" y="24" class="panel-title" fill="#fff">THE WATCHTOWER</text>
+    <text x="524" y="24" text-anchor="end" fill="#fff" font-size="16" font-weight="700">✕</text>
+    <text x="14" y="56" class="panel-sub">Scam analyser · runs input against ~50 fingerprints</text>
+
+    <!-- Tabs -->
+    <rect x="14"  y="72" width="100" height="26" class="ph-tab-on"/>
+    <text x="64"  y="89" text-anchor="middle" class="ph-tab-txt-on">URL</text>
+    <rect x="116" y="72" width="120" height="26" class="ph-tab-off"/>
+    <text x="176" y="89" text-anchor="middle" class="ph-tab-txt-off">SCREENSHOT</text>
+    <rect x="238" y="72" width="100" height="26" class="ph-tab-off"/>
+    <text x="288" y="89" text-anchor="middle" class="ph-tab-txt-off">MESSAGE</text>
+
+    <!-- Input field -->
+    <text x="14" y="120" class="label">Paste a suspicious URL:</text>
+    <rect x="14" y="128" width="380" height="38" class="ph-input"/>
+    <text x="22" y="151" class="label-sm" fill="#999">https://verify-account-dbs-secure.tk</text>
+    <rect x="402" y="128" width="124" height="38" class="ph-btn"/>
+    <text x="464" y="151" text-anchor="middle" class="ph-btn-txt">CHECK ▶</text>
+
+    <!-- Verdict card -->
+    <text x="14" y="190" class="label" font-weight="700">VERDICT</text>
+    <rect x="14" y="198" width="512" height="220" class="ph-box"/>
+    <!-- Tier strip -->
+    <rect x="14" y="198" width="512" height="34" fill="#a83a3a"/>
+    <text x="32" y="220" font-size="13" font-weight="700" fill="#fff" letter-spacing="0.05em">🔴 LIKELY SCAM</text>
+    <text x="510" y="220" text-anchor="end" font-size="11" fill="#fff">Trust 12 / 100</text>
+
+    <!-- Risk list -->
+    <text x="28" y="252" class="label" font-weight="700">Risk factors found:</text>
+    <text x="28" y="270" class="label-sm">• Free TLD (.tk) — commonly used for scams</text>
+    <text x="28" y="286" class="label-sm">• Impersonates "dbs" (Singapore bank)</text>
+    <text x="28" y="302" class="label-sm">• Contains urgency keyword: "verify-account"</text>
+    <text x="28" y="318" class="label-sm">• Look-alike domain pattern</text>
+
+    <!-- Consensus bar -->
+    <text x="28" y="350" class="label" font-weight="700">Village consensus:</text>
+    <rect x="28" y="358" width="484" height="20" fill="#eee" stroke="#888"/>
+    <rect x="28" y="358" width="450" height="20" fill="#c8473e"/>
+    <rect x="478" y="358" width="34" height="20" fill="#4a8a3a"/>
+    <text x="28"  y="396" class="label-sm">423 flagged as scam</text>
+    <text x="512" y="396" text-anchor="end" class="label-sm">8 said it's fine</text>
+  </g>
+
+  <!-- COMMUNITY BOARD PAGE -->
+  <g transform="translate(660,500)">
+    <rect class="box" width="540" height="440" rx="4"/>
+    <rect x="0" y="0" width="540" height="36" fill="#7a3d1f"/>
+    <text x="14" y="24" class="panel-title" fill="#fff">COMMUNITY BOARD</text>
+    <text x="524" y="24" text-anchor="end" fill="#fff" font-size="16" font-weight="700">✕</text>
+    <text x="14" y="56" class="panel-sub">Live leaderboard · tap APPROVE AS SCAM to vote</text>
+
+    <text x="14" y="84" class="label" font-weight="700">TRENDING SCAMS (top 5)</text>
+
+    <!-- Trending rows -->
+    <g transform="translate(14,94)">
+      <!-- row template, repeated -->
+      <g transform="translate(0,0)">
+        <rect width="512" height="40" class="ph-box"/>
+        <text x="10" y="16" class="label-sm" font-weight="700">#1 verify-account-dbs-secure.tk</text>
+        <text x="10" y="30" class="label-sm" fill="#777">Fake DBS login</text>
+        <rect x="260" y="12" width="120" height="16" fill="#eee" stroke="#888"/>
+        <rect x="260" y="12" width="113" height="16" fill="#c8473e"/>
+        <text x="265" y="24" font-size="9" fill="#fff" font-weight="700">423</text>
+        <rect x="390" y="8" width="110" height="24" fill="#a83a3a" stroke="#111"/>
+        <text x="445" y="24" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">APPROVE AS SCAM</text>
+      </g>
+      <g transform="translate(0,46)">
+        <rect width="512" height="40" class="ph-box"/>
+        <text x="10" y="16" class="label-sm" font-weight="700">#2 sgpost-track-package.shop</text>
+        <text x="10" y="30" class="label-sm" fill="#777">Fake parcel fee</text>
+        <rect x="260" y="12" width="120" height="16" fill="#eee" stroke="#888"/>
+        <rect x="260" y="12" width="110" height="16" fill="#c8473e"/>
+        <rect x="390" y="8" width="110" height="24" fill="#a83a3a" stroke="#111"/>
+        <text x="445" y="24" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">APPROVE AS SCAM</text>
+      </g>
+      <g transform="translate(0,92)">
+        <rect width="512" height="40" class="ph-box"/>
+        <text x="10" y="16" class="label-sm" font-weight="700">#3 iras-refund-claim.com</text>
+        <text x="10" y="30" class="label-sm" fill="#777">Fake tax refund</text>
+        <rect x="260" y="12" width="120" height="16" fill="#eee" stroke="#888"/>
+        <rect x="260" y="12" width="105" height="16" fill="#c8473e"/>
+        <rect x="390" y="8" width="110" height="24" fill="#a83a3a" stroke="#111"/>
+        <text x="445" y="24" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">APPROVE AS SCAM</text>
+      </g>
+      <text x="0" y="158" class="label-sm" fill="#777">… 2 more rows</text>
+    </g>
+
+    <text x="14" y="284" class="label" font-weight="700">RECENTLY FLAGGED</text>
+    <g transform="translate(14,294)">
+      <rect width="512" height="22" class="ph-box"/>
+      <text x="10" y="15" class="label-sm">ntuc-fairprice-rewards.xyz   ·   42 ✕   ·   12m ago</text>
+    </g>
+    <g transform="translate(14,320)">
+      <rect width="512" height="22" class="ph-box"/>
+      <text x="10" y="15" class="label-sm">grab-driver-payout.cc   ·   38 ✕   ·   34m ago</text>
+    </g>
+    <g transform="translate(14,346)">
+      <rect width="512" height="22" class="ph-box"/>
+      <text x="10" y="15" class="label-sm">cpf-bonus-2026.life   ·   29 ✕   ·   1h ago</text>
+    </g>
+    <text x="14" y="394" class="label-sm" fill="#777">… 5 more rows</text>
+
+    <text x="270" y="424" text-anchor="middle" class="label-sm" font-style="italic">Tap ✓ on any row → vote sent → leaderboard re-ranks</text>
+  </g>
+
+  <!-- TWEAKS PANEL (right of board) -->
+  <g transform="translate(1260,500)">
+    <rect class="box" width="480" height="440" rx="4"/>
+    <rect x="0" y="0" width="480" height="34" fill="#444"/>
+    <text x="14" y="22" class="panel-title" fill="#fff">TWEAKS PANEL</text>
+    <text x="14" y="54" class="panel-sub">Dev/demo controls · bottom-right floating</text>
+
+    <text x="14" y="84" class="label" font-weight="700">Scene</text>
+    <text x="14" y="102" class="label-sm">Time of day:</text>
+    <rect x="120" y="90" width="50" height="18" class="ph-tab-on"/><text x="145" y="103" text-anchor="middle" class="ph-tab-txt-on">DAY</text>
+    <rect x="172" y="90" width="60" height="18" class="ph-tab-off"/><text x="202" y="103" text-anchor="middle" class="ph-tab-txt-off">NIGHT</text>
+
+    <text x="14" y="130" class="label-sm">Village layout:</text>
+    <rect x="120" y="118" width="60" height="18" class="ph-tab-on"/><text x="150" y="131" text-anchor="middle" class="ph-tab-txt-on">LINEAR</text>
+    <rect x="182" y="118" width="80" height="18" class="ph-tab-off"/><text x="222" y="131" text-anchor="middle" class="ph-tab-txt-off">CLUSTERED</text>
+
+    <text x="14" y="170" class="label" font-weight="700">Community Board</text>
+    <text x="14" y="188" class="label-sm">Style:</text>
+    <rect x="120" y="176" width="60" height="18" class="ph-tab-on"/><text x="150" y="189" text-anchor="middle" class="ph-tab-txt-on">RUSTIC</text>
+    <rect x="182" y="176" width="70" height="18" class="ph-tab-off"/><text x="217" y="189" text-anchor="middle" class="ph-tab-txt-off">VINTAGE</text>
+    <rect x="14" y="206" width="180" height="24" class="ph-btn"/>
+    <text x="104" y="222" text-anchor="middle" class="ph-btn-txt">Open Community Board</text>
+
+    <text x="14" y="258" class="label" font-weight="700">Watchtower</text>
+    <text x="14" y="276" class="label-sm">Verdict style:</text>
+    <rect x="120" y="264" width="50" height="18" class="ph-tab-on"/><text x="145" y="277" text-anchor="middle" class="ph-tab-txt-on">CARD</text>
+    <rect x="172" y="264" width="60" height="18" class="ph-tab-off"/><text x="202" y="277" text-anchor="middle" class="ph-tab-txt-off">SCORE</text>
+    <rect x="234" y="264" width="60" height="18" class="ph-tab-off"/><text x="264" y="277" text-anchor="middle" class="ph-tab-txt-off">STAMP</text>
+    <rect x="14" y="294" width="180" height="24" class="ph-btn"/>
+    <text x="104" y="310" text-anchor="middle" class="ph-btn-txt">Open Watchtower</text>
+
+    <text x="14" y="356" class="label" font-weight="700">Persistence</text>
+    <text x="14" y="376" class="label-sm">Tour-seen flag → localStorage:</text>
+    <rect x="14" y="384" width="450" height="22" fill="#fff" stroke="#888"/>
+    <text x="22" y="400" class="label-sm" font-family="monospace">kw_tour_seen_v1 = "1"</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- BOTTOM ROW: 4 stub pages                                     -->
+  <!-- ============================================================ -->
+  <text x="900" y="990" text-anchor="middle" class="panel-title">STUB PAGES (planned)</text>
+  <text x="900" y="1008" text-anchor="middle" class="panel-sub">Currently "Under Construction" placeholders · diagonal hatching = not implemented</text>
+
+  <!-- REPORT stub -->
+  <g transform="translate(60,1030)">
+    <rect class="box-stub" width="380" height="380" rx="4"/>
+    <rect x="0" y="0" width="380" height="32" fill="#9b3a2c"/>
+    <text x="12" y="22" class="panel-title" fill="#fff">REPORT A SCAM</text>
+    <text x="364" y="22" text-anchor="end" fill="#fff" font-size="14" font-weight="700">✕</text>
+
+    <text x="12" y="62" class="label" font-weight="700">Submit a new sighting</text>
+
+    <text x="12" y="90" class="label-sm">Type:</text>
+    <rect x="12"  y="98" width="80"  height="22" class="ph-tab-on"/><text x="52"  y="113" text-anchor="middle" class="ph-tab-txt-on">URL</text>
+    <rect x="94"  y="98" width="80"  height="22" class="ph-tab-off"/><text x="134" y="113" text-anchor="middle" class="ph-tab-txt-off">SMS</text>
+    <rect x="176" y="98" width="100" height="22" class="ph-tab-off"/><text x="226" y="113" text-anchor="middle" class="ph-tab-txt-off">SCREENSHOT</text>
+
+    <text x="12" y="148" class="label-sm">Suspicious URL or text:</text>
+    <rect x="12" y="156" width="356" height="60" class="ph-input"/>
+
+    <text x="12" y="240" class="label-sm">Short description (optional):</text>
+    <rect x="12" y="248" width="356" height="40" class="ph-input"/>
+
+    <text x="12" y="310" class="label-sm">Category:</text>
+    <rect x="12" y="318" width="356" height="22" class="ph-input"/>
+    <text x="20" y="334" class="label-sm" fill="#999">▼ Bank phishing</text>
+
+    <rect x="12" y="350" width="356" height="22" class="ph-btn"/>
+    <text x="190" y="365" text-anchor="middle" class="ph-btn-txt">SUBMIT TO WATCHMAN</text>
+  </g>
+
+  <!-- LEARN stub -->
+  <g transform="translate(480,1030)">
+    <rect class="box-stub" width="380" height="380" rx="4"/>
+    <rect x="0" y="0" width="380" height="32" fill="#3d6e8a"/>
+    <text x="12" y="22" class="panel-title" fill="#fff">THE LEARNING HUT</text>
+    <text x="364" y="22" text-anchor="end" fill="#fff" font-size="14" font-weight="700">✕</text>
+
+    <text x="12" y="62" class="label" font-weight="700">Topics</text>
+    <g transform="translate(12,76)">
+      <rect width="356" height="46" class="ph-box"/>
+      <text x="10" y="18" class="label" font-weight="700">📱 Bank phishing &amp; fake logins</text>
+      <text x="10" y="34" class="label-sm" fill="#777">5 articles · 3 min reads</text>
+    </g>
+    <g transform="translate(12,130)">
+      <rect width="356" height="46" class="ph-box"/>
+      <text x="10" y="18" class="label" font-weight="700">📦 Parcel-fee tricks</text>
+      <text x="10" y="34" class="label-sm" fill="#777">3 articles · SingPost / Grab / DHL</text>
+    </g>
+    <g transform="translate(12,184)">
+      <rect width="356" height="46" class="ph-box"/>
+      <text x="10" y="18" class="label" font-weight="700">💰 Crypto-airdrop drainers</text>
+      <text x="10" y="34" class="label-sm" fill="#777">4 articles · wallet safety</text>
+    </g>
+    <g transform="translate(12,238)">
+      <rect width="356" height="46" class="ph-box"/>
+      <text x="10" y="18" class="label" font-weight="700">🏛 Govt &amp; tax refund scams</text>
+      <text x="10" y="34" class="label-sm" fill="#777">6 articles · IRAS / CPF / MOM</text>
+    </g>
+    <g transform="translate(12,292)">
+      <rect width="356" height="46" class="ph-box"/>
+      <text x="10" y="18" class="label" font-weight="700">🎁 Lucky draw &amp; voucher bait</text>
+      <text x="10" y="34" class="label-sm" fill="#777">3 articles · Shopee / Lazada / NTUC</text>
+    </g>
+  </g>
+
+  <!-- MY LOGS stub -->
+  <g transform="translate(900,1030)">
+    <rect class="box-stub" width="380" height="380" rx="4"/>
+    <rect x="0" y="0" width="380" height="32" fill="#5a3a86"/>
+    <text x="12" y="22" class="panel-title" fill="#fff">MY VERIFIED LOGS</text>
+    <text x="364" y="22" text-anchor="end" fill="#fff" font-size="14" font-weight="700">✕</text>
+
+    <!-- Karma summary -->
+    <rect x="12" y="48" width="356" height="60" fill="#fff8e1" stroke="#444"/>
+    <text x="24" y="68" class="label" font-weight="700">KARMA</text>
+    <text x="24" y="94" font-size="28" font-weight="700" fill="#7a3d1f">1,247</text>
+    <text x="356" y="68" text-anchor="end" class="label-sm">VILLAGE ELDER</text>
+    <text x="356" y="86" text-anchor="end" class="label-sm" fill="#777">Top 5% of kampong</text>
+
+    <!-- Tabs -->
+    <rect x="12"  y="120" width="100" height="24" class="ph-tab-on"/><text x="62"  y="136" text-anchor="middle" class="ph-tab-txt-on">CHECKS (38)</text>
+    <rect x="114" y="120" width="100" height="24" class="ph-tab-off"/><text x="164" y="136" text-anchor="middle" class="ph-tab-txt-off">REPORTS (12)</text>
+    <rect x="216" y="120" width="80"  height="24" class="ph-tab-off"/><text x="256" y="136" text-anchor="middle" class="ph-tab-txt-off">STATS</text>
+
+    <!-- Log rows -->
+    <g transform="translate(12,156)">
+      <rect width="356" height="32" class="ph-box"/>
+      <circle cx="16" cy="16" r="6" fill="#c8473e"/>
+      <text x="30" y="14" class="label-sm" font-weight="700">verify-account-dbs.tk</text>
+      <text x="30" y="26" class="label-sm" fill="#777">SCAM · checked 12m ago</text>
+    </g>
+    <g transform="translate(12,194)">
+      <rect width="356" height="32" class="ph-box"/>
+      <circle cx="16" cy="16" r="6" fill="#e0a020"/>
+      <text x="30" y="14" class="label-sm" font-weight="700">grab-driver-payout.cc</text>
+      <text x="30" y="26" class="label-sm" fill="#777">SUSPICIOUS · checked 1h ago</text>
+    </g>
+    <g transform="translate(12,232)">
+      <rect width="356" height="32" class="ph-box"/>
+      <circle cx="16" cy="16" r="6" fill="#4a8a3a"/>
+      <text x="30" y="14" class="label-sm" font-weight="700">dbs.com.sg</text>
+      <text x="30" y="26" class="label-sm" fill="#777">SAFE · checked yesterday</text>
+    </g>
+    <g transform="translate(12,270)">
+      <rect width="356" height="32" class="ph-box"/>
+      <circle cx="16" cy="16" r="6" fill="#c8473e"/>
+      <text x="30" y="14" class="label-sm" font-weight="700">cpf-bonus-2026.life</text>
+      <text x="30" y="26" class="label-sm" fill="#777">SCAM · checked 2 days ago</text>
+    </g>
+    <text x="190" y="320" text-anchor="middle" class="label-sm" fill="#777">… 34 more checks</text>
+
+    <rect x="12" y="340" width="356" height="24" class="ph-btn"/>
+    <text x="190" y="356" text-anchor="middle" class="ph-btn-txt">EXPORT HISTORY (CSV)</text>
+  </g>
+
+  <!-- OPTIONS stub -->
+  <g transform="translate(1320,1030)">
+    <rect class="box-stub" width="380" height="380" rx="4"/>
+    <rect x="0" y="0" width="380" height="32" fill="#6b4f1f"/>
+    <text x="12" y="22" class="panel-title" fill="#fff">ACCOUNT &amp; SETTINGS</text>
+    <text x="364" y="22" text-anchor="end" fill="#fff" font-size="14" font-weight="700">✕</text>
+
+    <text x="12" y="62" class="label" font-weight="700">NOTIFICATIONS</text>
+    <g transform="translate(12,72)">
+      <rect width="356" height="28" class="ph-box"/>
+      <text x="10" y="18" class="label-sm">Push when link I checked spikes</text>
+      <rect x="320" y="6" width="28" height="16" fill="#4a8a3a"/>
+      <circle cx="340" cy="14" r="6" fill="#fff" stroke="#222"/>
+    </g>
+    <g transform="translate(12,106)">
+      <rect width="356" height="28" class="ph-box"/>
+      <text x="10" y="18" class="label-sm">Daily kampong digest (email)</text>
+      <rect x="320" y="6" width="28" height="16" fill="#bbb"/>
+      <circle cx="328" cy="14" r="6" fill="#fff" stroke="#222"/>
+    </g>
+
+    <text x="12" y="158" class="label" font-weight="700">LANGUAGE</text>
+    <rect x="12"  y="168" width="80" height="26" class="ph-tab-on"/><text x="52"  y="185" text-anchor="middle" class="ph-tab-txt-on">EN</text>
+    <rect x="94"  y="168" width="80" height="26" class="ph-tab-off"/><text x="134" y="185" text-anchor="middle" class="ph-tab-txt-off">中文</text>
+    <rect x="176" y="168" width="80" height="26" class="ph-tab-off"/><text x="216" y="185" text-anchor="middle" class="ph-tab-txt-off">BM</text>
+    <rect x="258" y="168" width="80" height="26" class="ph-tab-off"/><text x="298" y="185" text-anchor="middle" class="ph-tab-txt-off">TAMIL</text>
+
+    <text x="12" y="222" class="label" font-weight="700">MY KAMPONGS</text>
+    <g transform="translate(12,232)">
+      <rect width="356" height="28" class="ph-box"/>
+      <text x="10" y="18" class="label-sm">🏘 Singapore — main</text>
+      <text x="346" y="18" text-anchor="end" class="label-sm" fill="#a83a3a">REMOVE</text>
+    </g>
+    <g transform="translate(12,266)">
+      <rect width="356" height="28" class="ph-box"/>
+      <text x="10" y="18" class="label-sm">🏘 Johor Bahru</text>
+      <text x="346" y="18" text-anchor="end" class="label-sm" fill="#a83a3a">REMOVE</text>
+    </g>
+    <rect x="12" y="300" width="356" height="24" class="ph-btn"/>
+    <text x="190" y="316" text-anchor="middle" class="ph-btn-txt">+ ADD KAMPONG</text>
+
+    <text x="12" y="350" class="label" font-weight="700">DANGER ZONE</text>
+    <rect x="12" y="358" width="170" height="20" fill="#fff" stroke="#a83a3a" stroke-width="1.5"/>
+    <text x="97" y="372" text-anchor="middle" font-size="9" fill="#a83a3a" font-weight="700">RESET TOUR FLAG</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- NAVIGATION ARROWS                                            -->
+  <!-- ============================================================ -->
+
+  <!-- First visit → Tour (red, the loud one) -->
+  <path class="nav-line-red" d="M 1100 260 Q 1300 200 1440 260" marker-end="url(#arr-red)"/>
+  <text x="1300" y="195" text-anchor="middle" class="nav-label-red">First visit → auto-launch</text>
+
+  <!-- Replay button → Tour (blue dashed) -->
+  <path class="nav-line-blue" d="M 360 230 Q 600 60 1440 200" marker-end="url(#arr-blue)"/>
+  <text x="900" y="80" text-anchor="middle" class="nav-label">Replay button → tour</text>
+
+  <!-- Tour close → Scene (blue dashed) -->
+  <path class="nav-line-blue" d="M 1440 380 Q 1200 420 1100 410" marker-end="url(#arr-blue)"/>
+  <text x="1280" y="412" text-anchor="middle" class="nav-label">Finish/Skip → back to scene</text>
+
+  <!-- Scene → Watchtower -->
+  <path class="nav-line" d="M 890 420 Q 700 460 330 500" marker-end="url(#arr)"/>
+  <text x="540" y="466" class="nav-label-red" fill="#333" font-weight="700">click watchtower</text>
+
+  <!-- Scene → Board -->
+  <path class="nav-line" d="M 900 420 L 930 500" marker-end="url(#arr)"/>
+  <text x="935" y="466" class="nav-label-red" fill="#333" font-weight="700">click billboard</text>
+
+  <!-- Scene → Report stub -->
+  <path class="nav-line" d="M 600 420 Q 400 720 250 1030" marker-end="url(#arr)"/>
+  <text x="385" y="700" class="nav-label-red" fill="#333" font-weight="700">click REPORT house</text>
+
+  <!-- Scene → Learn stub -->
+  <path class="nav-line" d="M 750 420 Q 660 740 670 1030" marker-end="url(#arr)"/>
+  <text x="660" y="700" class="nav-label-red" fill="#333" font-weight="700">click LEARN house</text>
+
+  <!-- Scene → My Logs stub -->
+  <path class="nav-line" d="M 1000 420 Q 1060 740 1090 1030" marker-end="url(#arr)"/>
+  <text x="1080" y="700" class="nav-label-red" fill="#333" font-weight="700">click MY LOGS house</text>
+
+  <!-- Scene → Options stub -->
+  <path class="nav-line" d="M 1200 420 Q 1430 740 1510 1030" marker-end="url(#arr)"/>
+  <text x="1480" y="700" class="nav-label-red" fill="#333" font-weight="700">click OPTIONS house</text>
+
+  <!-- Scene → Guide -->
+  <path class="nav-line-blue" d="M 460 410 Q 350 380 230 420" marker-end="url(#arr-blue)"/>
+  <text x="290" y="370" text-anchor="middle" class="nav-label">? FAB opens panel</text>
+
+  <!-- Scene → Tweaks panel -->
+  <path class="nav-line-blue" d="M 1340 360 L 1490 500" marker-end="url(#arr-blue)"/>
+  <text x="1480" y="430" text-anchor="middle" class="nav-label">always visible</text>
+
+  <!-- ============================================================ -->
+  <!-- LEGEND (bottom)                                              -->
+  <!-- ============================================================ -->
+  <g transform="translate(60,1440)">
+    <rect width="1680" height="48" fill="#f0f0f0" stroke="#888"/>
+    <text x="14" y="20" class="legend-txt" font-weight="700">LEGEND</text>
+
+    <line x1="100" y1="28" x2="140" y2="28" class="nav-line" marker-end="url(#arr)"/>
+    <text x="148" y="32" class="legend-txt">solid = click navigation</text>
+
+    <line x1="330" y1="28" x2="370" y2="28" class="nav-line-blue" marker-end="url(#arr-blue)"/>
+    <text x="378" y="32" class="legend-txt">blue dashed = UI toggle (guide / tour)</text>
+
+    <line x1="620" y1="28" x2="660" y2="28" class="nav-line-red" marker-end="url(#arr-red)"/>
+    <text x="668" y="32" class="legend-txt">red = first-launch auto-trigger</text>
+
+    <rect x="900" y="20" width="20" height="16" class="box-stub"/>
+    <text x="928" y="32" class="legend-txt">hatched = stub / not implemented</text>
+
+    <rect x="1170" y="20" width="20" height="16" class="box-hub"/>
+    <text x="1198" y="32" class="legend-txt">cream = main hub (the village scene)</text>
+
+    <text x="1500" y="32" class="legend-txt" font-style="italic">Esc closes any overlay → returns to scene</text>
+  </g>
+
+</svg>
