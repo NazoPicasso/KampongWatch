@@ -2,7 +2,7 @@
 
 **Watch · Warn · Protect the Village.**
 
-KampongWatch is a Singapore-focused scam-detection and civic fact-checking platform, wrapped in a hand-drawn 16-bit pixel-art kampong (village). Each building is a tool: paste a link, upload a screenshot or drop in a suspicious message, and get a verdict you can share with your community. A Chrome extension brings the same checks to any page you browse.
+KampongWatch is a Singapore-focused scam-detection and civic fact-checking platform, wrapped in a hand-drawn 16-bit pixel-art kampong (village). Each building is a tool: Paste a link, upload a screenshot or drop in a suspicious message, and get a verdict you can share with your community. A Chrome extension brings the same checks to any page you browse.
 
 ## Features
 
